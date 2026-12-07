@@ -16,8 +16,9 @@
 |-------------|----------|----------|----------|
 | insert      | O(1)     | O(log n) | O(log n) |
 | getMin      | O(1)     | O(1)     | O(1)     |
-| getMax      | O(n)     | O(n)     | O(n)     |
+| getMax      | O(log n) | O(log n) | O(log n) |
 | extractMin  | O(log n) | O(log n) | O(log n) | 
+| extractMax  | O(log n) | O(log n) | O(log n) |
 | sort        | O(1)     | O(log n) | O(log n) |
 | sortUp      | O(1)     | O(log n) | O(log n) |
 | increaseKey | O(1)     | O(log n) | O(log n) |
