@@ -29,3 +29,22 @@
 
 ---------------------------------------------
 
+### Max Heap
+
+#### Runtime
+| Function    | Best     | Average  | Worst    |
+|-------------|----------|----------|----------|
+| insert      | O(1)     | O(log n) | O(log n) |
+| getMin      | O(n)     | O(n)     | O(n)     |
+| getMax      | O(1)     | O(1)     | O(1)     |
+| extractMin  | O(n)     | O(n)     | O(n)     | 
+| extractMax  | O(log n) | O(log n) | O(log n) |
+| sort        | O(1)     | O(log n) | O(log n) |
+| sortUp      | O(1)     | O(log n) | O(log n) |
+| increaseKey | O(1)     | O(log n) | O(log n) |
+| decreaseKey | O(1)     | O(log n) | O(log n) |
+| changeKey   | O(1)     | O(log n) | O(log n) |
+| deleteKey   | O(1)     | O(log n) | O(log n) |
+
+
+---------------------------------------------
