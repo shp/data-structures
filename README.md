@@ -4,8 +4,8 @@
 
 
 ## Languages Supported
-- Lua
-- LuaU
+- [Lua](https://github.com/shp/data-structures/tree/master/lua)
+- [LuaU](https://github.com/shp/data-structures/tree/master/luau)
 
 ## Structures
 
