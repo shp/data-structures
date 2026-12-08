@@ -1,12 +1,11 @@
 <div align="center">
-# data structures
-- Collection of data structures in different languages
-- All functions accept the struct as first arg (as pointer if possible in the language)
-</div>
 
-## Languages Supported
-- [Lua](https://github.com/shp/data-structures/tree/master/lua)
-- [LuaU](https://github.com/shp/data-structures/tree/master/luau)
+# data structures  
+Collection of data structures in different languages  
+
+## Languages Supported  
+[Lua](https://github.com/shp/data-structures/tree/master/lua)  
+[LuaU](https://github.com/shp/data-structures/tree/master/luau)
 
 ## Structures
 
@@ -49,3 +48,5 @@
 
 
 ---------------------------------------------
+
+</div>
