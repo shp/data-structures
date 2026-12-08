@@ -12,13 +12,13 @@ Collection of data structures in different languages
 
 ## Structures
 
-<summary>
-
 <details>
+
+<summary>
 
 ### Min Binary Heap
 
-</details>
+</summary>
 
 #### Runtime
 | Function    | Best     | Average  | Worst    |
@@ -38,16 +38,16 @@ Collection of data structures in different languages
 
 ---------------------------------------------
 
-</summary>
-
-<summary>
-
+</details>
 
 <details>
 
+
+<summary>
+
 ### Max Binary Heap
 
-</details>
+</summary>
 
 #### Runtime
 | Function    | Best     | Average  | Worst    |
@@ -67,6 +67,6 @@ Collection of data structures in different languages
 
 ---------------------------------------------
 
-</summary>
+</details>
 
 </div>
