@@ -3,13 +3,22 @@
 # data structures  
 Collection of data structures in different languages  
 
+
+
+
 ## Languages Supported  
 [Lua](https://github.com/shp/data-structures/tree/master/lua)  
 [LuaU](https://github.com/shp/data-structures/tree/master/luau)
 
 ## Structures
 
+<summary>
+
+<details>
+
 ### Min Binary Heap
+
+</details>
 
 #### Runtime
 | Function    | Best     | Average  | Worst    |
@@ -29,7 +38,16 @@ Collection of data structures in different languages
 
 ---------------------------------------------
 
+</summary>
+
+<summary>
+
+
+<details>
+
 ### Max Binary Heap
+
+</details>
 
 #### Runtime
 | Function    | Best     | Average  | Worst    |
@@ -48,5 +66,7 @@ Collection of data structures in different languages
 
 
 ---------------------------------------------
+
+</summary>
 
 </div>
