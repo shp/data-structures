@@ -1,7 +1,8 @@
+<div align="center">
 # data structures
 - Collection of data structures in different languages
 - All functions accept the struct as first arg (as pointer if possible in the language)
-
+</div>
 
 ## Languages Supported
 - [Lua](https://github.com/shp/data-structures/tree/master/lua)
@@ -9,7 +10,7 @@
 
 ## Structures
 
-### Min Heap
+### Min Binary Heap
 
 #### Runtime
 | Function    | Best     | Average  | Worst    |
@@ -29,7 +30,7 @@
 
 ---------------------------------------------
 
-### Max Heap
+### Max Binary Heap
 
 #### Runtime
 | Function    | Best     | Average  | Worst    |

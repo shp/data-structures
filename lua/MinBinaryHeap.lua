@@ -2,19 +2,19 @@
 --!native
 --!optimize 2
 
-local MinHeapFunctions = {}
+local MinBinaryHeapFunctions = {}
 
 --[=[
-@class MinHeap
+@class MinBinaryHeap
 
 ]=]
 --[=[ 
-@param self MinHeap
+@param self MinBinaryHeap
 @param i number
 @param j number
-@return MinHeap
+@return MinBinaryHeap
 ]=]
-function MinHeapFunctions.swap(self, i, j)
+function MinBinaryHeapFunctions.swap(self, i, j)
 	local temp = self.arr[i]
 	self.arr[i] = self.arr[j]
 	self.arr[j] = temp
@@ -22,11 +22,11 @@ function MinHeapFunctions.swap(self, i, j)
 end
 
 --[=[
-@param self MinHeap
+@param self MinBinaryHeap
 @param i number
-@return MinHeap
+@return MinBinaryHeap
 ]=]
-function MinHeapFunctions.sort(self, i)
+function MinBinaryHeapFunctions.sort(self, i)
 	local least = i
 	local left = 2 * i
 	local right = 2 * i + 1
@@ -46,11 +46,11 @@ function MinHeapFunctions.sort(self, i)
 end
 
 --[=[
-@param self MinHeap
+@param self MinBinaryHeap
 @param i number
-@return MinHeap
+@return MinBinaryHeap
 ]=]
-function MinHeapFunctions.sortUp(self, i)
+function MinBinaryHeapFunctions.sortUp(self, i)
 	while i > 1 do
 		local n = i // 2
 		if self.arr[n] and self.arr[n] <= self.arr[i] then
@@ -63,12 +63,12 @@ function MinHeapFunctions.sortUp(self, i)
 end
 
 --[=[
-@param self MinHeap
+@param self MinBinaryHeap
 @param i number
 @param v number
-@return MinHeap
+@return MinBinaryHeap
 ]=]
-function MinHeapFunctions.increaseKey(self, i, v)
+function MinBinaryHeapFunctions.increaseKey(self, i, v)
 	if not (i >= 1 and i <= self.size and self.arr[i] >= v) then
 		return self
 	end
@@ -78,12 +78,12 @@ function MinHeapFunctions.increaseKey(self, i, v)
 end
 
 --[=[
-@param self MinHeap
+@param self MinBinaryHeap
 @param i number
 @param v number
-@return MinHeap
+@return MinBinaryHeap
 ]=]
-function MinHeapFunctions.decreaseKey(self, i, v)
+function MinBinaryHeapFunctions.decreaseKey(self, i, v)
 	if not (i >= 1 and i <= self.size and self.arr[i] <= v) then
 		return self
 	end
@@ -93,12 +93,12 @@ function MinHeapFunctions.decreaseKey(self, i, v)
 end
 
 --[=[
-@param self MinHeap
+@param self MinBinaryHeap
 @param i number
 @param v number
-@return MinHeap
+@return MinBinaryHeap
 ]=]
-function MinHeapFunctions.changeKey(self, i, v)
+function MinBinaryHeapFunctions.changeKey(self, i, v)
 	if not (i >= 1 and i <= self.size) then
 		return self
 	end
@@ -116,11 +116,11 @@ function MinHeapFunctions.changeKey(self, i, v)
 end
 
 --[=[
-@param self MinHeap
+@param self MinBinaryHeap
 @param i number
-@return MinHeap
+@return MinBinaryHeap
 ]=]
-function MinHeapFunctions.insert(self, v)
+function MinBinaryHeapFunctions.insert(self, v)
 	self.size = self.size + 1
 	local index = self.size
 	self.arr[index] = v
@@ -129,11 +129,11 @@ function MinHeapFunctions.insert(self, v)
 end
 
 --[=[
-@param self MinHeap
+@param self MinBinaryHeap
 @param i number
-@return MinHeap
+@return MinBinaryHeap
 ]=]
-function MinHeapFunctions.deleteKey(self, i)
+function MinBinaryHeapFunctions.deleteKey(self, i)
 	if not (i >= 1 and i <= self.size) then
 		return self
 	end
@@ -152,19 +152,19 @@ function MinHeapFunctions.deleteKey(self, i)
 end
 
 --[=[
-@param self MinHeap
+@param self MinBinaryHeap
 @return number
 ]=]
-function MinHeapFunctions.getMin(self)
+function MinBinaryHeapFunctions.getMin(self)
 	assert(self.size > 0, "can't get min fo empty heap")
 	return self.arr[1]
 end
 
 --[=[
-@param self MinHeap
+@param self MinBinaryHeap
 @return number
 ]=]
-function MinHeapFunctions.extractMin(self)
+function MinBinaryHeapFunctions.extractMin(self)
 	assert(self.size > 0, "can't get min of empty heap")
 	local root = self.arr[1]
 	self.size = self.size - 1
@@ -180,10 +180,10 @@ function MinHeapFunctions.extractMin(self)
 end
 
 --[=[
-@param self MinHeap
+@param self MinBinaryHeap
 @return number
 ]=]
-function MinHeapFunctions.getMax(self)
+function MinBinaryHeapFunctions.getMax(self)
 	assert(self.size > 0, "can't get max of empty heap")
 	local maxFound = self.arr[self.size]
 
@@ -196,10 +196,10 @@ function MinHeapFunctions.getMax(self)
 end
 
 --[=[
-@param self MinHeap
+@param self MinBinaryHeap
 @return number
 ]=]
-function MinHeapFunctions.extractMax(self)
+function MinBinaryHeapFunctions.extractMax(self)
 	assert(self.size > 0, "can't get max of empty heap")
 	local maxFound = self.arr[self.size]
 	local maxIndex = self.size
@@ -216,12 +216,12 @@ end
 
 return {
 	--[=[
-	@return MinHeap
+	@return MinBinaryHeap
 	]=]
 	new = function()
 		return setmetatable({
 			size = 0,
 			arr = {},
-		}, { __index = MinHeapFunctions })
+		}, { __index = MinBinaryHeapFunctions })
 	end,
 }
