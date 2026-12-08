@@ -16,7 +16,7 @@ Collection of data structures in different languages
 
 <summary>
 
-### Min Binary Heap
+Min Binary Heap
 
 </summary>
 
@@ -45,7 +45,7 @@ Collection of data structures in different languages
 
 <summary>
 
-### Max Binary Heap
+Max Binary Heap
 
 </summary>
 
