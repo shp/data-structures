@@ -15,9 +15,7 @@ Collection of data structures in different languages
 <details>
 
 <summary>
-
 Min Binary Heap
-
 </summary>
 
 #### Runtime
@@ -44,9 +42,7 @@ Min Binary Heap
 
 
 <summary>
-
 Max Binary Heap
-
 </summary>
 
 #### Runtime
