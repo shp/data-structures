@@ -2,6 +2,9 @@
 --!native
 --!optimize 2
 
+local dir = "./" .. (debug.getinfo(1).source:sub(2):match(".*/") or "")
+package.path = package.path .. ";" .. dir .. "?.lua"
+
 local TestFunctions = {}
 
 function TestFunctions.addTest(self, testName)
