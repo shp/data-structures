@@ -4,10 +4,6 @@
 
 local MinBinaryHeapFunctions = {}
 
---[=[
-@class MinBinaryHeap
-
-]=]
 --[=[ 
 @param self MinBinaryHeap
 @param i number
@@ -15,6 +11,10 @@ local MinBinaryHeapFunctions = {}
 @return MinBinaryHeap
 ]=]
 function MinBinaryHeapFunctions.swap(self, i, j)
+	assert(i >= 1 and i <= self.size and j >= 1 and j <= self.size, "can't swap an index that doesn't exist")
+	if i == j then
+		return self
+	end
 	local temp = self.arr[i]
 	self.arr[i] = self.arr[j]
 	self.arr[j] = temp
@@ -27,6 +27,7 @@ end
 @return MinBinaryHeap
 ]=]
 function MinBinaryHeapFunctions.sort(self, i)
+	assert(i >= 1 and i <= self.size, "can't sort from nonexistent index")
 	local least = i
 	local left = 2 * i
 	local right = 2 * i + 1
@@ -51,6 +52,7 @@ end
 @return MinBinaryHeap
 ]=]
 function MinBinaryHeapFunctions.sortUp(self, i)
+	assert(i >= 1 and i <= self.size, "can't sort from nonexistent index")
 	while i > 1 do
 		local n = i // 2
 		if self.arr[n] and self.arr[n] <= self.arr[i] then
@@ -69,9 +71,7 @@ end
 @return MinBinaryHeap
 ]=]
 function MinBinaryHeapFunctions.increaseKey(self, i, v)
-	if not (i >= 1 and i <= self.size and self.arr[i] >= v) then
-		return self
-	end
+	assert(i >= 1 and i <= self.size and self.arr[i] <= v, "increaseKey failed")
 	self.arr[i] = v
 	self:sort(i)
 	return self
@@ -84,9 +84,7 @@ end
 @return MinBinaryHeap
 ]=]
 function MinBinaryHeapFunctions.decreaseKey(self, i, v)
-	if not (i >= 1 and i <= self.size and self.arr[i] <= v) then
-		return self
-	end
+	assert(i >= 1 and i <= self.size and self.arr[i] >= v, "decreaseKey failed")
 	self.arr[i] = v
 	self:sortUp(i)
 	return self
@@ -99,9 +97,7 @@ end
 @return MinBinaryHeap
 ]=]
 function MinBinaryHeapFunctions.changeKey(self, i, v)
-	if not (i >= 1 and i <= self.size) then
-		return self
-	end
+	assert(i >= 1 and i <= self.size, "changeKey failed")
 	local v2 = self.arr[i]
 	if v == v2 then
 		return self
@@ -134,9 +130,7 @@ end
 @return MinBinaryHeap
 ]=]
 function MinBinaryHeapFunctions.deleteKey(self, i)
-	if not (i >= 1 and i <= self.size) then
-		return self
-	end
+	assert(i >= 1 and i <= self.size, "deleteKey failed")
 	self.size = self.size - 1
 	local s = self.size + 1
 	if i == s then
@@ -156,7 +150,7 @@ end
 @return number
 ]=]
 function MinBinaryHeapFunctions.getMin(self)
-	assert(self.size > 0, "can't get min fo empty heap")
+	assert(self.size > 0, "can't get min of empty heap")
 	return self.arr[1]
 end
 

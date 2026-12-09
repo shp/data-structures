@@ -11,6 +11,7 @@ local MaxBinaryHeapFunctions = {}
 @return MaxBinaryHeap
 ]=]
 function MaxBinaryHeapFunctions.swap(self, i, j)
+	assert(i >= 1 and i <= self.size and j >= 1 and j <= self.size, "can't swap indexes that don't exist")
 	local temp = self.arr[i]
 	self.arr[i] = self.arr[j]
 	self.arr[j] = temp
@@ -23,6 +24,7 @@ end
 @return MaxBinaryHeap
 ]=]
 function MaxBinaryHeapFunctions.sort(self, i)
+	assert(i >= 1 and i <= self.size, "can't sort from nonexistent index")
 	local largest = i
 	local left = 2 * i
 	local right = 2 * i + 1
@@ -47,6 +49,7 @@ end
 @return MaxBinaryHeap
 ]=]
 function MaxBinaryHeapFunctions.sortUp(self, i)
+	assert(i >= 1 and i <= self.size, "can't sort from nonexistent index")
 	while i > 1 do
 		local n = i // 2
 		if self.arr[n] and self.arr[n] >= self.arr[i] then
@@ -65,9 +68,7 @@ end
 @return MaxBinaryHeap
 ]=]
 function MaxBinaryHeapFunctions.increaseKey(self, i, v)
-	if not (i >= 1 and i <= self.size and self.arr[i] >= v) then
-		return self
-	end
+	assert(i >= 1 and i <= self.size and self.arr[i] <= v, "increaaseKey failed")
 	self.arr[i] = v
 	self:sortUp(i)
 	return self
@@ -80,9 +81,7 @@ end
 @return MaxBinaryHeap
 ]=]
 function MaxBinaryHeapFunctions.decreaseKey(self, i, v)
-	if not (i >= 1 and i <= self.size and self.arr[i] <= v) then
-		return self
-	end
+	assert(i >= 1 and i <= self.size and self.arr[i] >= v, "decreaseKey failed")
 	self.arr[i] = v
 	self:sort(i)
 	return self
@@ -95,9 +94,7 @@ end
 @return MaxBinaryHeap
 ]=]
 function MaxBinaryHeapFunctions.changeKey(self, i, v)
-	if not (i >= 1 and i <= self.size) then
-		return self
-	end
+	assert(i >= 1 and i <= self.size, "changeKey failed")
 	local v2 = self.arr[i]
 	if v == v2 then
 		return self
@@ -130,9 +127,7 @@ end
 @return MaxBinaryHeap
 ]=]
 function MaxBinaryHeapFunctions.deleteKey(self, i)
-	if not (i >= 1 and i <= self.size) then
-		return self
-	end
+	assert(i >= 1 and i <= self.size, "can't delete nonexistent index")
 	self.size = self.size - 1
 	local s = self.size + 1
 	if i == s then
@@ -152,7 +147,7 @@ end
 @return number
 ]=]
 function MaxBinaryHeapFunctions.getMax(self)
-	assert(self.size > 0, "can't get max of empty heap")
+	assert(self.size > 0, "can't get max fo empty heap")
 	return self.arr[1]
 end
 
