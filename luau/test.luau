@@ -14,6 +14,7 @@ export type Test = typeof(setmetatable(
 	{} :: {
 		__index: {
 			expectExact: (self: Test, ...any) -> Test,
+			expectContain: (self: Test, ...any) -> Test,
 			expectThrow: (self: Test) -> Test,
 			addTest: (self: Test, testName: string?) -> Test,
 			failTest: (self: Test) -> Test,
@@ -61,9 +62,31 @@ local function tbleq(tbl1, tbl2): boolean
 	return true
 end
 
+local function tblcontain(tbl1, tbl2): boolean
+	for i, v in tbl2 do
+		if type(v) == "table" and type(tbl1[i]) == "table" then
+			if v == tbl1[i] or tblcontain(tbl1[i], v) then
+				continue
+			end
+		end
+		if v ~= tbl1[i] then
+			return false
+		end
+	end
+	return true
+end
+
 function TestFunctions.expectExact(self: Test, ...: any): Test
 	self:addTest()
 	if not tbleq(self.val, { ... }) then
+		self:failTest()
+	end
+	return self
+end
+
+function TestFunctions.expectContain(self: Test, ...: any): Test
+	self:addTest()
+	if not tblcontain(self.val, { ... }) then
 		self:failTest()
 	end
 	return self
@@ -180,8 +203,10 @@ local TestCategory = {
 
 const MinBinaryHeapModule = require("./MinBinaryHeap")
 const MaxBinaryHeapModule = require("./MaxBinaryHeap")
+const MinPriorityBinaryHeapModule = require("./MinPriorityBinaryHeap")
 
 export type Heap = MinBinaryHeapModule.MinBinaryHeap & MaxBinaryHeapModule.MaxBinaryHeap
+export type PriorityHeap = MinPriorityBinaryHeapModule.MinPriorityBinaryHeap
 
 const AMOUNT_IN_HEAP = 100
 
@@ -197,11 +222,35 @@ const function addElementsToHeap(heap: Heap)
 	end
 end
 
+const function addElementsToPriorityHeap(heap: PriorityHeap)
+	local haventSeen = {}
+	for i = 1, AMOUNT_IN_HEAP do
+		haventSeen[#haventSeen + 1] = i
+	end
+	while #haventSeen > 0 do
+		local n = math.random(1, #haventSeen)
+		heap:insert(haventSeen[n], { val = haventSeen[n], idx = n })
+		table.remove(haventSeen, n)
+	end
+end
+
 const function checkBinary(heap: Heap, shouldBeGreaterAtTop: boolean)
 	for i = 2, heap.size do
 		if
 			shouldBeGreaterAtTop and heap.arr[i] > heap.arr[i // 2]
 			or not shouldBeGreaterAtTop and heap.arr[i] < heap.arr[i // 2]
+		then
+			return false
+		end
+	end
+	return true
+end
+
+const function checkPriorityBinary(heap: PriorityHeap, shouldBeGreaterAtTop: boolean)
+	for i = 2, heap.size do
+		if
+			shouldBeGreaterAtTop and heap.arr[i].priority > heap.arr[i // 2].priority
+			or not shouldBeGreaterAtTop and heap.arr[i].priority < heap.arr[i // 2].priority
 		then
 			return false
 		end
@@ -264,5 +313,43 @@ MaxBinaryTest:testFunc("changeKey2", MaxBinaryHeap.changeKey, MaxBinaryHeap, 22,
 MaxBinaryTest:testFunc("Binary principles 2", checkBinary, MaxBinaryHeap, true):expectExact(true)
 
 MaxBinaryTest:dumpResults()
+
+const MinPriorityBinaryHeap = MinPriorityBinaryHeapModule.new()
+const MinPriorityBinaryTest = TestCategory.new("MinPriorityBinary")
+
+MinPriorityBinaryTest:testFunc("Empty min", MinPriorityBinaryHeap.getMin, MinPriorityBinaryHeap):expectThrow()
+MinPriorityBinaryTest:testFunc("Empty max", MinPriorityBinaryHeap.getMax, MinPriorityBinaryHeap):expectThrow()
+MinPriorityBinaryTest:testFunc("Empty decrease", MinPriorityBinaryHeap.decreaseKey, MinPriorityBinaryHeap, 1, -1)
+	:expectThrow()
+MinPriorityBinaryTest:testFunc("Empty increase", MinPriorityBinaryHeap.increaseKey, MinPriorityBinaryHeap, 1, 1)
+	:expectThrow()
+MinPriorityBinaryTest:testFunc("Empty change", MinPriorityBinaryHeap.changeKey, MinPriorityBinaryHeap, 1, -1)
+	:expectThrow()
+MinPriorityBinaryTest:testFunc("Empty delete", MinPriorityBinaryHeap.deleteKey, MinPriorityBinaryHeap, 1):expectThrow()
+MinPriorityBinaryTest:testFunc("Empty sort", MinPriorityBinaryHeap.sort, MinPriorityBinaryHeap, 1):expectThrow()
+MinPriorityBinaryTest:testFunc("Empty sortUp", MinPriorityBinaryHeap.sortUp, MinPriorityBinaryHeap, 1):expectThrow()
+MinPriorityBinaryTest:testFunc("Empty swap", MinPriorityBinaryHeap.swap, MinPriorityBinaryHeap, 1, 2):expectThrow()
+MinPriorityBinaryTest:testFunc("Add elements", addElementsToPriorityHeap, MinPriorityBinaryHeap)
+MinPriorityBinaryTest:testFunc("getMin", MinPriorityBinaryHeap.getMin, MinPriorityBinaryHeap)
+	:expectContain({ priority = 1 })
+MinPriorityBinaryTest:testFunc("getMax", MinPriorityBinaryHeap.getMax, MinPriorityBinaryHeap)
+	:expectContain({ priority = AMOUNT_IN_HEAP })
+MinPriorityBinaryTest:testFunc("extractMin", MinPriorityBinaryHeap.extractMin, MinPriorityBinaryHeap)
+	:expectContain({ priority = 1 })
+MinPriorityBinaryTest:testFunc("extractMax", MinPriorityBinaryHeap.extractMax, MinPriorityBinaryHeap)
+	:expectContain({ priority = AMOUNT_IN_HEAP })
+MinPriorityBinaryTest:testFunc("getMin2", MinPriorityBinaryHeap.getMin, MinPriorityBinaryHeap)
+	:expectContain({ priority = 2 })
+MinPriorityBinaryTest:testFunc("getMax2", MinPriorityBinaryHeap.getMax, MinPriorityBinaryHeap)
+	:expectContain({ priority = AMOUNT_IN_HEAP - 1 })
+MinPriorityBinaryTest:testFunc("Binary principles", checkPriorityBinary, MinPriorityBinaryHeap, false):expectExact(true)
+MinPriorityBinaryTest:testFunc("increaseKey", MinPriorityBinaryHeap.increaseKey, MinPriorityBinaryHeap, 53, 538)
+MinPriorityBinaryTest:testFunc("decreaseKey", MinPriorityBinaryHeap.decreaseKey, MinPriorityBinaryHeap, 84, -20)
+MinPriorityBinaryTest:testFunc("changeKey", MinPriorityBinaryHeap.changeKey, MinPriorityBinaryHeap, 74, 3)
+MinPriorityBinaryTest:testFunc("changeKey2", MinPriorityBinaryHeap.changeKey, MinPriorityBinaryHeap, 22, 80)
+MinPriorityBinaryTest:testFunc("Binary principles 2", checkPriorityBinary, MinPriorityBinaryHeap, false)
+	:expectExact(true)
+
+MinPriorityBinaryTest:dumpResults()
 
 return {}
